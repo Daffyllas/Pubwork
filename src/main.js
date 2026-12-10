@@ -61,7 +61,9 @@ class App {
     // the ☕ Support button in the corner (tip.js)
     this.tipFloat = setupFloating({ busyWithDocument: () => !!this.doc });
     // search pages like "free flyer maker" start with the matching templates
-    const maker = $('bMaker'); if (maker) maker.onclick = () => (maker.dataset.maker === 'calendar' ? this.openCalMaker() : this.openGallery(maker.dataset.maker));
+    const maker = $('bMaker'); if (maker) maker.onclick = () => (maker.dataset.maker === 'calendar' ? this.openCalMaker() : maker.dataset.maker === 'library' ? this.openLibrary() : this.openGallery(maker.dataset.maker));
+    // the library: a whole folder of .pub files to look through and search (library/library.js)
+    if ($('bLibrary')) { $('bLibrary').onclick = () => this.openLibrary(); if (this.convert || IN_ARTIFACT || $('bMaker')?.dataset.maker === 'library') $('libLine').hidden = true; }
 
     $('bOpen').onclick = $('eOpen').onclick = () => $('file').click();
     $('file').onchange = (e) => { const fs = [...e.target.files]; e.target.value = ''; this.openMany(fs); };
@@ -219,7 +221,8 @@ class App {
   openMany(files) {
     if (!files.length) return;
     // on a converter page several files (or any on the "many files" page) go into the list to convert together
-    if (this.convert && (files.length > 1 || this.convert === 'batch' || this.batch?.items.length)) {
+    // (and on any page while that list is showing, for files picked from the library)
+    if ((this.convert && (files.length > 1 || this.convert === 'batch')) || (this.batch?.items.length && !this.doc)) {
       this.goHome();
       (this.batch ||= new BatchList(this, { formatName: FORMAT_NAME })).add(files);
     } else this.openFile(files[0]);
@@ -240,7 +243,7 @@ class App {
     doc.uid = uid('d');
     return doc;
   }
-  async openFile(file) {
+  async openFile(file, { page = 0 } = {}) {
     const name = file.name || 'document.pub';
     const srcKey = `${name}|${file.size}|${file.lastModified || 0}`;
     const already = this.convert ? null : this.tabs.find((x) => x.doc.srcKey === srcKey);
@@ -282,7 +285,21 @@ class App {
     track(this.convert ? `convert-${this.convert}` : 'open-pub', { pages: doc.pages.length, empty: doc.emptyFile ? 1 : 0 });
     if (doc.emptyFile) { delete doc.emptyFile; this.toast(t('err.emptyOpened'), 8000); }
     if (this.convert) { await this.settled; this.busy(false); this.save({ format: this.convert, size: 'print', pages: null }); }
-    else this.busy(false);
+    else { this.busy(false); if (page) { await this.settled; this.goToPage(page); } }
+  }
+  // show one page of the open document (the library opens a file at the page where the words are)
+  goToPage(i) {
+    const el = this.pageEls?.[i]; if (!el || !this.doc) return;
+    this.current = i; el.scrollIntoView({ block: 'start' }); this.renderThumbs();
+  }
+  openLibrary() {
+    return import('./library/library.js').then((m) => (this.library ||= new m.Library(this)).open());
+  }
+  // files picked in the library to convert together: the "many files" list on the start screen
+  convertMany(files) {
+    this.goHome();
+    (this.batch ||= new BatchList(this, { formatName: FORMAT_NAME })).add(files);
+    this.batch.el.scrollIntoView({ block: 'start' });
   }
   readInWorker(buf, name, onStatus = (key) => this.busy(true, t(key))) {
     return new Promise((resolve, reject) => {
@@ -531,7 +548,7 @@ class App {
     this.setZoom(Math.max(0.1, k), true);
   }
   trackPage() {
-    if (!this.pageEls) return;
+    if (!this.pageEls || !this.doc) return; // (the scroll that comes from closing a document too)
     const top = $('desk').getBoundingClientRect().top + 80;
     let cur = 0; this.pageEls.forEach((p, i) => { if (p.getBoundingClientRect().top < top) cur = i; });
     if (cur !== this.current) { this.current = cur; this.renderThumbs(); this.refreshMasterSide(); }
@@ -990,6 +1007,7 @@ async function filesFromDrop(dt) {
   for (const e of entries) await walk(e, '');
   return out;
 }
+App.prototype.filesFromDrop = filesFromDrop;
 // a PDF, Word, ODG or pictures of the open document (or of src: { doc, pageEls, embedded }) -> { blob, name, report? }
 App.prototype.exportOut = async function exportOut(format, { size = 'print', pages = null, onProgress, outline = false } = {}, src = this) {
   if (format === 'pdf') { const { exportPdf } = await import('./export/pdf.js'); return exportPdf(src.doc, src.pageEls, { pages, embeddedFonts: embeddedFontBytes, onProgress }); }

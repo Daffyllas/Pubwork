@@ -18,13 +18,14 @@ const TOOLS = {
   alternative: {}, mac: {}, chromebook: {}, mobile: {},
   flyer: { maker: 'flyers' }, menu: { maker: 'menus' }, invitation: { maker: 'cards' }, certificate: { maker: 'certs' },
   newsletter: { maker: 'news' }, calendar: { maker: 'calendar' }, labels: { maker: 'signs' },
+  library: { maker: 'library' },
 };
 // pages to read: guides and the small print
 const DOCS = ['retired', 'compare', 'guide-merge', 'guide-booklet', 'guide-labels', 'it', 'support', 'privacy', 'terms'];
 const KINDS = [...Object.keys(TOOLS), ...DOCS];
 const NO_ADS = new Set(['privacy', 'terms', 'support']);
 const GROUPS = {
-  convert: ['home', 'edit', 'pdf', 'word', 'jpg', 'png', 'batch'],
+  convert: ['home', 'edit', 'pdf', 'word', 'jpg', 'png', 'batch', 'library'],
   make: ['flyer', 'menu', 'invitation', 'certificate', 'newsletter', 'calendar', 'labels'],
   help: ['retired', 'compare', 'guide-merge', 'guide-booklet', 'guide-labels', 'alternative', 'mac', 'chromebook', 'mobile', 'it'],
 };
@@ -34,8 +35,18 @@ const content = {}, words = {};
 for (const l of LANGS) {
   const a = await imp(`site/content/${l}.js`), b = await imp(`site/content/${l}-more.js`);
   content[l] = { ...a, ...b, slugs: { ...a.slugs, ...b.slugs }, nav: { ...a.nav, ...b.nav }, pages: { ...a.pages, ...b.pages } };
+  // pages of newer features, kept in site/content/parts/<feature>.<lang>.js
+  const partsDir = path.join(root, 'site/content/parts');
+  for (const f of fs.existsSync(partsDir) ? fs.readdirSync(partsDir).filter((f) => f.endsWith(`.${l}.js`)).sort() : []) {
+    const p = await imp(`site/content/parts/${f}`);
+    for (const k of ['slugs', 'nav', 'pages']) Object.assign(content[l][k], p[k]);
+  }
   for (const k of ['privacy', 'terms']) if (b[k]) content[l][k] = b[k]; // newer versions of the small print
   words[l] = await imp(`src/i18n/${l}.js`);
+  // words of newer features, kept in src/i18n/parts/<feature>.<lang>.js (as the app itself does)
+  for (const f of fs.readdirSync(path.join(root, 'src/i18n/parts')).filter((f) => f.endsWith(`.${l}.js`)).sort()) {
+    for (const [k, v] of Object.entries(await imp(`src/i18n/parts/${f}`))) if (!(k in words[l])) words[l][k] = v;
+  }
 }
 const missing = [];
 for (const l of LANGS) for (const k of KINDS) if (!(TOOLS[k] ? content[l].pages[k] : content[l][k]) || content[l].slugs[k] == null) missing.push(`${l}:${k}`);
