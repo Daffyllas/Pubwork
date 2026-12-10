@@ -1,6 +1,7 @@
 // Asking for a coffee on Ko-fi, kindly, at the moment Pubwork has just helped:
 // 1. askBeforeDownload: when a file is ready, the "Your PDF is ready" window: Download first, then a short personal
-//    note from the maker with a coffee button. Every way out of it (Download, coffee, ✕, Esc) still gives the file.
+//    note from the maker with a coffee button. Download, the coffee button and "Already supported" give the file;
+//    ✕, Esc and a click outside just close the window without saving.
 // 2. the "Welcome back" card on the start page: only for people who have already made 3 or more files with Pubwork,
 //    at most once a week, and never while someone is working on a document.
 // Neither shows when the site has no Ko-fi page, inside a claude.ai artifact, or for automated test runs; and for
@@ -58,7 +59,8 @@ export function askBeforeDownload({ format, give }) {
       if (done) return; done = true;
       if (how === 'coffee') openKofi('save');
       if (how === 'already') { set('pw-tip-already', Date.now()); track('tip-already'); }
-      const result = give(); // first, while the click still counts
+      // ✕, Esc and a click outside only close the window: nothing is saved (and the file isn't counted)
+      const result = how === 'close' ? (set('pw-made', n - 1), track('tip-closed'), 'closed') : give(); // give() first, while the click still counts
       box.remove(); document.removeEventListener('keydown', onKey, true);
       try { prev?.focus?.({ preventScroll: true }); } catch { /* gone */ }
       resolve(await result);
