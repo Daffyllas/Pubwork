@@ -5,7 +5,7 @@
 // 2. the "Welcome back" card on the start page: only for people who have already made 3 or more files with Pubwork,
 //    at most once a week, and never while someone is working on a document.
 // Neither shows when the site has no Ko-fi page, inside a claude.ai artifact, or for automated test runs; and for
-// a while after someone has clicked the coffee button or said they have already supported Pubwork.
+// a day after someone clicked the coffee button or "Maybe later", and 3 months after "Already supported Pubwork?".
 import { t } from './i18n/index.js';
 import { track } from './track.js';
 
@@ -15,7 +15,7 @@ const URL_KOFI = KOFI ? `https://ko-fi.com/${encodeURIComponent(KOFI)}` : '';
 const OFF = !KOFI || !!window.claude?.use || navigator.webdriver && !/[?&]tips\b/.test(location.search);
 const DAY = 864e5;
 const SUPPORTED_FOR = 90 * DAY; // "Already supported Pubwork?"
-const CLICKED_FOR = 30 * DAY; // clicked the coffee button
+const CLICKED_FOR = 1 * DAY; // clicked the coffee button (a click isn't a coffee: only "Already supported" hides it for long)
 const LATER_FOR = 1 * DAY; // "Maybe later" on the start-page card
 const BACK_FROM = 3; // files made before the card says "Welcome back"
 const MILESTONES = new Set([5, 10, 25, 50, 100, 250, 500, 1000]);
@@ -101,9 +101,11 @@ export function setupFloating({ busyWithDocument }) {
       <p class="tipstory">${esc(w.text)}</p>
       <a class="btn tipcoffee" href="${URL_KOFI}" target="_blank" rel="noopener">${CUP}<span>${esc(t('tip.coffee'))}</span></a>
       <button class="btn tiplater" type="button">${esc(t('tip.later'))}</button>
+      <button class="tiplink" type="button">${esc(t('tip.already'))}</button>
     </div>`);
   const close = () => { card.remove(); watch.disconnect(); };
   card.querySelector('.tiplater').onclick = () => { set('pw-tip-later', Date.now()); close(); };
+  card.querySelector('.tiplink').onclick = () => { set('pw-tip-already', Date.now()); track('tip-already', { where: 'card' }); close(); };
   card.querySelector('a').onclick = () => { set('pw-tip-clicked', Date.now()); track('tip-coffee', { where: 'card' }); close(); };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && card.isConnected && !card.hidden && !document.querySelector('.tipwrap')) close(); });
   // a document was opened: the card has done its job on the start page
@@ -118,5 +120,6 @@ export function setupFloating({ busyWithDocument }) {
     card.querySelector('.tipstory').textContent = w.text;
     card.querySelector('a span').textContent = t('tip.coffee');
     card.querySelector('.tiplater').textContent = t('tip.later');
+    card.querySelector('.tiplink').textContent = t('tip.already');
   } };
 }

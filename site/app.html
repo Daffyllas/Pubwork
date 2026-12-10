@@ -137,6 +137,7 @@ main{flex:1;display:flex;min-height:0}
 .tipcard{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:15;width:min(400px,calc(100vw - 32px));animation:tipin .35s ease-out;background:var(--panel);color:var(--ink);border:2px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:14px}
 .tipcard[hidden]{display:none}
 .tipcard .btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;font-size:16.5px;font-weight:700;text-decoration:none;border-radius:14px}
+.tipcard .tiplink{align-self:center;margin-top:-6px}
 .tipcard .tiplater{background:transparent;color:var(--muted);border-color:var(--line);min-height:42px;font-size:15px;font-weight:600}.tipcard .tiplater:hover{background:var(--accent-soft);color:var(--ink)}
 @media (max-width:520px){.tipbox{padding:22px 16px 12px;gap:12px}.tipbox h2{font-size:23px}.tipok{width:50px;height:50px;font-size:26px}.tipme{padding:16px;gap:10px}.tipme p,.tipcard p{font-size:15px}.tiphead img{width:52px;height:52px}.tipcard{right:16px;left:16px;width:auto}}
 @keyframes tipin{from{opacity:0;transform:translateY(16px)}}@keyframes tippop{from{opacity:0;transform:scale(.96)}}@media (prefers-reduced-motion:reduce){.tipcard,.tipbox{animation:none}}
