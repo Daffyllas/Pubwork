@@ -2,7 +2,7 @@
 import { renderPage, flowLinkedText, fitText } from './render.js';
 import { loadEmbeddedFonts, fontReport, embeddedFontBytes } from './fonts.js';
 import { summarize } from './pubmodel.js';
-import { t, setLang, pickLang, translatePage, LANGS } from './i18n/index.js';
+import { t, setLang, pickLang, loadLang, translatePage, LANGS } from './i18n/index.js';
 import { download, safeName } from './export/stage.js';
 import { Editor } from './editor/editor.js';
 import { Panel } from './editor/panel.js';
@@ -120,7 +120,12 @@ class App {
     });
     window.addEventListener('resize', () => { if (this.autoFit) this.fit(); });
     // offline use after the first visit (not inside a claude.ai artifact, which has its own address)
-    if (import.meta.env.PROD && 'serviceWorker' in navigator && !window.claude && location.protocol !== 'file:') navigator.serviceWorker.register(new URL('sw.js', ROOT)).catch(() => {});
+    // (its first download is the whole app, about 1.3 MB: started once the page has loaded and the browser is idle)
+    if (import.meta.env.PROD && 'serviceWorker' in navigator && !window.claude && location.protocol !== 'file:') {
+      const register = () => navigator.serviceWorker.register(new URL('sw.js', ROOT)).catch(() => {});
+      const later = () => ('requestIdleCallback' in window ? requestIdleCallback(register, { timeout: 8000 }) : setTimeout(register, 3000));
+      if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+    }
     if ('launchQueue' in window) window.launchQueue.setConsumer(async (p) => { const h = p.files?.[0]; if (h) this.openFile(await h.getFile()); });
     // fonts that arrive late change how text fits: measure again once they are in
     document.fonts.addEventListener?.('loadingdone', () => { if (!this.doc || this.saving || this.editor.editing) return; clearTimeout(this._refl); this._refl = setTimeout(() => this.settle(), 150); });
@@ -171,12 +176,12 @@ class App {
     // language
     const sel = $('langSel');
     if (sel) {
-      sel.innerHTML = Object.entries(LANGS).map(([code, d]) => `<option value="${code}"${code === this.lang ? ' selected' : ''}>${esc(d['lang.name'])}</option>`).join('');
-      sel.onchange = () => {
+      sel.innerHTML = Object.entries(LANGS).map(([code, name]) => `<option value="${code}"${code === this.lang ? ' selected' : ''}>${esc(name)}</option>`).join('');
+      sel.onchange = async () => {
         const alt = document.querySelector(`.seo a[hreflang="${sel.value}"]`);
         if (alt && document.documentElement.hasAttribute('data-fixed-lang')) { location.href = alt.href; return; } // the same page in that language
         try { localStorage.setItem('pw-lang', sel.value); } catch { /* fine without */ }
-        this.lang = setLang(sel.value); document.documentElement.lang = this.lang; translatePage(); this.tipFloat?.refresh(); this.updateSavePanel(); this.fillNewSizes();
+        this.lang = setLang(await loadLang(sel.value)); document.documentElement.lang = this.lang; translatePage(); this.tipFloat?.refresh(); this.updateSavePanel(); this.fillNewSizes();
         this.renderRecent(); this.renderTabs();
         if (this.doc) { this.panel.show(); this.renderThumbs(); }
       };
@@ -1027,4 +1032,5 @@ App.prototype.exportOut = async function exportOut(format, { size = 'print', pag
   const { exportImages } = await import('./export/images.js');
   return exportImages(src.doc, src.pageEls, { format, size, pages, onProgress });
 };
-window.app = new App();
+// the visitor's language is fetched first (English is already here), so everything is in it from the start
+loadLang(pickLang()).finally(() => { window.app = new App(); });

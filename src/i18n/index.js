@@ -1,21 +1,26 @@
 // The app's words in six languages (no Greek, by choice). The page's own <html lang> picks the language (each search page is
 // written in one language); the plain app follows the browser's language.
-import en from './en.js';
-import es from './es.js';
-import de from './de.js';
-import fr from './fr.js';
-import pt from './pt.js';
-import it from './it.js';
+import enBase from './en.js';
+import { withParts } from './merge.js';
 
-export const LANGS = { en, es, de, fr, pt, it };
-// words of newer features are kept in parts/<feature>.<lang>.js until they are folded into the main files
-for (const [file, mod] of Object.entries(import.meta.glob('./parts/*.js', { eager: true }))) {
-  const lang = /\.(\w\w)\.js$/.exec(file)?.[1];
-  if (LANGS[lang]) for (const [k, v] of Object.entries(mod.default || {})) if (!(k in LANGS[lang])) LANGS[lang][k] = v;
-}
+// English is always here (it is also the fallback for any missing word); the other languages are loaded only when used,
+// so a visitor downloads one language and not all six
+const en = withParts(enBase, import.meta.glob('./parts/*.en.js', { eager: true }));
+export const LANGS = { en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', pt: 'Português', it: 'Italiano' };
+const LOAD = {
+  es: () => import('./words-es.js'), de: () => import('./words-de.js'), fr: () => import('./words-fr.js'),
+  pt: () => import('./words-pt.js'), it: () => import('./words-it.js'),
+};
+const loaded = { en };
 let current = en;
 
-export function setLang(code) { current = LANGS[code] || en; return LANGS[code] ? code : 'en'; }
+// fetch a language's words (once); resolves to the code that can be used ('en' if it could not be loaded)
+export async function loadLang(code) {
+  if (loaded[code]) return code;
+  if (!LOAD[code]) return 'en';
+  try { loaded[code] = (await LOAD[code]()).default; return code; } catch { return 'en'; }
+}
+export function setLang(code) { current = loaded[code] || en; return loaded[code] ? code : 'en'; }
 export function pickLang() {
   const page = document.documentElement.lang?.slice(0, 2);
   if (page && LANGS[page] && document.documentElement.hasAttribute('data-fixed-lang')) return page; // a search page in one language

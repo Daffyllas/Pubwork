@@ -99,11 +99,14 @@ function layout(scroll = false) {
 // ------------------------------------------------------------------ inviting people to take it
 // a small link on the start screen
 export function addTourLink(app) {
-  const samples = document.querySelector('#start .samples'); if (!samples || document.getElementById('tourLink')) return;
-  const p = document.createElement('p'); p.className = 'tour-link';
-  p.innerHTML = `<button type="button" id="tourLink" data-t="tour.link">${esc(t('tour.link'))}</button>`;
-  samples.after(p);
-  p.querySelector('button').onclick = () => startTour(app);
+  let b = document.getElementById('tourLink');
+  if (!b) { // pages made before the link was part of the page
+    const samples = document.querySelector('#start .samples'); if (!samples) return;
+    const p = document.createElement('p'); p.className = 'tour-link';
+    p.innerHTML = `<button type="button" id="tourLink" data-t="tour.link">${esc(t('tour.link'))}</button>`;
+    samples.after(p); b = p.querySelector('button');
+  }
+  b.onclick = () => startTour(app);
 }
 // once, after the first document opens
 export function offerTour(app) {

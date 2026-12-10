@@ -46,6 +46,11 @@ export async function pictureSource(item) {
   // small pictures (icons differ only in colour, deep inside) are keyed by their whole data
   const d = item.data, key = d.length < 200000 ? d : `${d.length}:${d.slice(0, 64)}${d.slice(d.length >> 1, (d.length >> 1) + 64)}${d.slice(-64)}`;
   if (cache.has(key)) return cache.get(key);
+  // the same picture many times on a page (a sheet of labels or cards) is converted once, not once per copy
+  const job = convert(item); cache.set(key, job);
+  return job;
+}
+async function convert(item) {
   let res;
   try {
     let u8 = b64ToBytes(item.data);
@@ -59,6 +64,5 @@ export async function pictureSource(item) {
   } catch (err) {
     res = { error: `This picture could not be read (${err.message})`, note: ['note.picBroken'] };
   }
-  cache.set(key, res);
   return res;
 }

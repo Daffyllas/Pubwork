@@ -9,6 +9,18 @@ import crypto from 'node:crypto';
 const dist = path.resolve('dist');
 const all = [];
 (function walk(dir) { for (const f of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, f.name); if (f.isDirectory()) walk(p); else all.push(path.relative(dist, p).split(path.sep).join('/')); } })(dist);
+// each page written in one language starts fetching that language's words together with the app's script
+// (the app needs them before it starts; English is built into the app itself)
+const words = Object.fromEntries(all.map((f) => /^assets\/words-(\w\w)-[\w-]+\.js$/.exec(f)).filter(Boolean).map((m) => [m[1], m[0]]));
+let preloaded = 0;
+for (const f of all.filter((f) => f.endsWith('.html'))) {
+  const file = path.join(dist, f); let html = fs.readFileSync(file, 'utf8');
+  const lang = /<html lang="(\w\w)"[^>]*data-fixed-lang/.exec(html)?.[1];
+  const main = /<script type="module" crossorigin src="([^"]*?)assets\/main-[^"]+\.js"><\/script>/.exec(html);
+  if (!lang || !words[lang] || !main || html.includes(words[lang])) continue;
+  html = html.replace(main[0], `${main[0]}\n<link rel="modulepreload" crossorigin href="${main[1]}${words[lang]}">`);
+  fs.writeFileSync(file, html); preloaded++;
+}
 const core = all.filter((f) => /^assets\/.*\.(js|css)$/.test(f) || /^pubreader\//.test(f)).sort();
 const list = ['./', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', ...core];
 const hash = crypto.createHash('sha256');
@@ -41,4 +53,5 @@ self.addEventListener('fetch', (e) => {
 `;
 fs.writeFileSync(path.join(dist, 'sw.js'), sw);
 const kb = core.reduce((n, f) => n + fs.statSync(path.join(dist, f)).size, 0) / 1024;
+console.log(`language preloads: ${preloaded} pages`);
 console.log(`sw.js: cache ${version}, ${list.length} files stored at install (${Math.round(kb)} KB)`);

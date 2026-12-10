@@ -1,0 +1,4 @@
+// All the es words (main file plus newer features' parts), loaded only when this language is used.
+import base from './es.js';
+import { withParts } from './merge.js';
+export default withParts(base, import.meta.glob('./parts/*.es.js', { eager: true }));
