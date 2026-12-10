@@ -1,7 +1,7 @@
 // die Bibliothek der .pub-Dateien eines Ordners (src/library/library.js)
 export default {
   'lib.open': 'Einen Ordner mit .pub-Dateien durchsuchen',
-  'lib.openHint': 'Jahrelang Gemeindebriefe und Flyer? Alle auf einen Blick, jedes Wort darin auffindbar.',
+  'lib.openHint': "Ein Ordner voller alter .pub-Dateien? Durchsuchen Sie den Text in allen auf einmal.",
   'lib.title': 'Bibliothek',
   'lib.search': 'Die Wörter in Ihren Dateien durchsuchen',
   'lib.year': 'Jahr',
@@ -36,8 +36,8 @@ export default {
   'lib.selMany': '{n} Dateien ausgewählt',
   'lib.convert': 'Umwandeln…',
   'lib.selClear': 'Auswahl aufheben',
-  'lib.emptyTitle': 'Alles finden, in Jahren von Publisher-Dateien',
-  'lib.emptyText': 'Wählen Sie den Ordner mit Ihren .pub-Dateien. Pubwork liest sie einmal alle, zeigt dann jede Datei als Bild und findet jedes Wort in jeder davon, im Nu.',
+  'lib.emptyTitle': "In Ihren .pub-Dateien suchen",
+  'lib.emptyText': "Wählen Sie den Ordner, in dem Ihre Publisher-Dateien liegen. Pubwork geht sie einmal durch. Danach tippen Sie ein Wort – einen Namen, ein Datum, eine Straße – und sehen, in welchen Dateien es vorkommt.",
   'lib.choose': 'Ordner wählen',
   'lib.emptyDrop': 'Oder ziehen Sie einen Ordner hierher. Unterordner werden mitgelesen.',
   'lib.private': 'Ihre Dateien werden auf diesem Computer gelesen und nie hochgeladen. Was Pubwork zum Durchsuchen aufbewahrt, bleibt in diesem Browser.',

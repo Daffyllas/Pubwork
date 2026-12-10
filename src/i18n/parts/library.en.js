@@ -1,7 +1,7 @@
 // the library of a folder's .pub files (src/library/library.js)
 export default {
   'lib.open': 'Search a folder of .pub files',
-  'lib.openHint': 'Years of newsletters and flyers? See them all and find any word in them.',
+  'lib.openHint': "Got a folder full of old .pub files? Search the text inside all of them at once.",
   'lib.title': 'Library',
   'lib.search': 'Search the words in your files',
   'lib.year': 'Year',
@@ -36,8 +36,8 @@ export default {
   'lib.selMany': '{n} files selected',
   'lib.convert': 'Convert…',
   'lib.selClear': 'Clear selection',
-  'lib.emptyTitle': 'Find anything in years of Publisher files',
-  'lib.emptyText': 'Choose the folder where your .pub files are. Pubwork reads them all once, then shows every file as a picture and finds any word in any of them, in a moment.',
+  'lib.emptyTitle': "Search inside your .pub files",
+  'lib.emptyText': "Pick the folder where you keep your Publisher files. Pubwork goes through them once. After that, type a word – a name, a date, a street – and you’ll see which files have it.",
   'lib.choose': 'Choose a folder',
   'lib.emptyDrop': 'Or drop a folder here. Folders inside it are read too.',
   'lib.private': 'Your files are read on this computer and are never uploaded. What Pubwork keeps to search them stays in this browser.',

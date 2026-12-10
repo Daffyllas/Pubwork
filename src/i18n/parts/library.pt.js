@@ -1,7 +1,7 @@
 // a biblioteca dos arquivos .pub de uma pasta (src/library/library.js)
 export default {
   'lib.open': 'Pesquisar uma pasta de arquivos .pub',
-  'lib.openHint': 'Anos de boletins e folhetos? Veja todos e encontre qualquer palavra neles.',
+  'lib.openHint': "Uma pasta cheia de arquivos .pub antigos? Pesquise o texto de todos de uma vez.",
   'lib.title': 'Biblioteca',
   'lib.search': 'Pesquisar as palavras dos seus arquivos',
   'lib.year': 'Ano',
@@ -36,8 +36,8 @@ export default {
   'lib.selMany': '{n} arquivos selecionados',
   'lib.convert': 'Converter…',
   'lib.selClear': 'Limpar a seleção',
-  'lib.emptyTitle': 'Encontre qualquer coisa em anos de arquivos do Publisher',
-  'lib.emptyText': 'Escolha a pasta onde estão os seus arquivos .pub. O Pubwork lê todos uma vez e depois mostra cada arquivo como imagem e encontra qualquer palavra em qualquer um deles, num instante.',
+  'lib.emptyTitle': "Pesquisar dentro dos seus arquivos .pub",
+  'lib.emptyText': "Escolha a pasta onde guarda os seus arquivos do Publisher. O Pubwork lê-os uma vez. Depois, digite uma palavra – um nome, uma data, uma rua – e veja em que arquivos ela aparece.",
   'lib.choose': 'Escolher uma pasta',
   'lib.emptyDrop': 'Ou solte uma pasta aqui. As pastas dentro dela também são lidas.',
   'lib.private': 'Os seus arquivos são lidos neste computador e nunca são enviados. O que o Pubwork guarda para pesquisá-los fica neste navegador.',

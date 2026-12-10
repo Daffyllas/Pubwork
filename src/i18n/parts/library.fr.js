@@ -1,7 +1,7 @@
 // la bibliothèque des fichiers .pub d’un dossier (src/library/library.js)
 export default {
   'lib.open': 'Chercher dans un dossier de fichiers .pub',
-  'lib.openHint': 'Des années de bulletins et de prospectus ? Voyez-les tous et trouvez n’importe quel mot dedans.',
+  'lib.openHint': "Un dossier plein de vieux fichiers .pub ? Cherchez dans le texte de tous en même temps.",
   'lib.title': 'Bibliothèque',
   'lib.search': 'Chercher les mots de vos fichiers',
   'lib.year': 'Année',
@@ -36,8 +36,8 @@ export default {
   'lib.selMany': '{n} fichiers sélectionnés',
   'lib.convert': 'Convertir…',
   'lib.selClear': 'Annuler la sélection',
-  'lib.emptyTitle': 'Retrouvez tout dans des années de fichiers Publisher',
-  'lib.emptyText': 'Choisissez le dossier où se trouvent vos fichiers .pub. Pubwork les lit tous une fois, puis montre chaque fichier en image et trouve n’importe quel mot dans n’importe lequel, en un instant.',
+  'lib.emptyTitle': "Chercher dans vos fichiers .pub",
+  'lib.emptyText': "Choisissez le dossier où vous rangez vos fichiers Publisher. Pubwork les parcourt une fois. Ensuite, tapez un mot – un nom, une date, une rue – et vous voyez dans quels fichiers il se trouve.",
   'lib.choose': 'Choisir un dossier',
   'lib.emptyDrop': 'Ou déposez un dossier ici. Les dossiers qu’il contient sont lus aussi.',
   'lib.private': 'Vos fichiers sont lus sur cet ordinateur et ne sont jamais envoyés. Ce que Pubwork garde pour y chercher reste dans ce navigateur.',

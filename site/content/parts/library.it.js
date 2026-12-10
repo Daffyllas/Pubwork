@@ -3,10 +3,10 @@ export default {
   nav: { library: 'Cercare in una cartella di file .pub' },
   pages: {
     library: {
-      title: 'Cerca in tutti i tuoi file di Publisher – trova qualsiasi parola in una cartella di .pub | Pubwork',
-      desc: 'Scegli la cartella con i tuoi vecchi file di Publisher (.pub) e vedili tutti come immagini. Trova qualsiasi parola in uno qualsiasi di essi in un attimo, poi apri o converti quelli che ti servono. Gratis, nulla viene caricato.',
-      h1: 'Trova tutto in anni di file di Publisher',
-      lede: 'Scegli la cartella dove sono i tuoi file .pub. Pubwork mostra ogni file come immagine e trova qualsiasi parola in ognuno: il volantino di tre estati fa è a una ricerca di distanza.',
+      title: "Cerca nel testo dei tuoi file di Publisher (.pub) – gratis | Pubwork",
+      desc: "Scegli una cartella di vecchi file di Publisher e cerca le parole che contengono: nomi, date, qualsiasi cosa. Vedi ogni file come una piccola immagine, apri quello che ti serve o convertine diversi in PDF. Gratis, e i tuoi file restano sul tuo computer.",
+      h1: "Cerca nei tuoi file di Publisher",
+      lede: "Cerchi il volantino di qualche anno fa? Scegli la cartella dove tieni i file .pub, scrivi una parola che ricordi e Pubwork ti mostra quali file la contengono.",
       cta: 'Scegli una cartella di file .pub', ctaHint: 'Vengono lette anche le cartelle al suo interno. Nulla viene caricato.',
       steps: [
         ['Scegli la cartella', 'Scegli la cartella con i tuoi notiziari, volantini e menu. Pubwork legge ogni file una volta, sul tuo computer.'],
@@ -14,9 +14,9 @@ export default {
         ['Apri, stampa o converti', 'Clicca su un file per aprirlo a quella pagina, oppure spuntane diversi e convertili tutti in PDF o Word.'],
       ],
       why: [
-        ['Tutti a colpo d’occhio', 'Ogni file come immagine della sua prima pagina, con data e numero di pagine, invece di un elenco di nomi come «notiziario finale 2».'],
-        ['Trova le parole all’interno', 'Windows non sa cercare dentro i file .pub senza Publisher. Pubwork sì, in ogni pagina di ogni file.'],
-        ['Resta sul tuo computer', 'I tuoi file vengono letti nel browser e mai caricati. Ciò che Pubwork conserva per cercarli resta in questo browser e si cancella con un clic.'],
+        ["Immagini, non nomi di file", "Vedi la prima pagina di ogni file, così non devi indovinare quale fosse «notiziario finale 2»."],
+        ["Legge cosa c’è dentro", "Pubwork cerca nelle parole di ogni pagina, non solo nel nome del file."],
+        ["I tuoi file restano con te", "Non viene caricato nulla. Ciò che Pubwork conserva per la ricerca resta in questo browser e si cancella con un clic."],
       ],
       faq: [
         ['Quanti file può cercare?', 'Migliaia. La prima volta la lettura richiede un paio di secondi per file; dopo, la ricerca è immediata e la biblioteca è ancora lì la prossima volta che apri Pubwork.'],

@@ -1,7 +1,7 @@
 // la biblioteca de los archivos .pub de una carpeta (src/library/library.js)
 export default {
   'lib.open': 'Buscar en una carpeta de archivos .pub',
-  'lib.openHint': '¿Años de boletines y folletos? Véalos todos y encuentre cualquier palabra en ellos.',
+  'lib.openHint': "¿Tienes una carpeta llena de archivos .pub antiguos? Busca el texto de todos a la vez.",
   'lib.title': 'Biblioteca',
   'lib.search': 'Buscar las palabras de sus archivos',
   'lib.year': 'Año',
@@ -36,8 +36,8 @@ export default {
   'lib.selMany': '{n} archivos seleccionados',
   'lib.convert': 'Convertir…',
   'lib.selClear': 'Quitar la selección',
-  'lib.emptyTitle': 'Encuentre lo que sea en años de archivos de Publisher',
-  'lib.emptyText': 'Elija la carpeta donde están sus archivos .pub. Pubwork los lee todos una vez y luego muestra cada archivo como una imagen y encuentra cualquier palabra en cualquiera de ellos, al instante.',
+  'lib.emptyTitle': "Busca dentro de tus archivos .pub",
+  'lib.emptyText': "Elige la carpeta donde guardas tus archivos de Publisher. Pubwork los revisa una vez. Después escribe una palabra –un nombre, una fecha, una calle– y verás en qué archivos aparece.",
   'lib.choose': 'Elegir una carpeta',
   'lib.emptyDrop': 'O suelte una carpeta aquí. También se leen las carpetas que contenga.',
   'lib.private': 'Sus archivos se leen en este ordenador y nunca se suben. Lo que Pubwork guarda para buscar en ellos se queda en este navegador.',

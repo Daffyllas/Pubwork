@@ -3,10 +3,10 @@ export default {
   nav: { library: 'Rechercher dans un dossier de fichiers .pub' },
   pages: {
     library: {
-      title: 'Cherchez dans tous vos fichiers Publisher – trouvez n’importe quel mot dans un dossier de .pub | Pubwork',
-      desc: 'Choisissez le dossier de vos anciens fichiers Publisher (.pub) et voyez-les tous en images. Trouvez n’importe quel mot dans n’importe lequel en un instant, puis ouvrez ou convertissez ceux qu’il vous faut. Gratuit, rien n’est envoyé.',
-      h1: 'Retrouvez tout dans des années de fichiers Publisher',
-      lede: 'Choisissez le dossier où sont vos fichiers .pub. Pubwork montre chaque fichier en image et trouve n’importe quel mot dans chacun : le prospectus d’il y a trois étés n’est qu’à une recherche.',
+      title: "Chercher dans le texte de vos fichiers Publisher (.pub) – gratuit | Pubwork",
+      desc: "Choisissez un dossier de vieux fichiers Publisher et cherchez les mots qu’ils contiennent : noms, dates, n’importe quoi. Voyez chaque fichier en petite image, ouvrez celui qu’il vous faut ou convertissez-en plusieurs en PDF. Gratuit, et vos fichiers restent sur votre ordinateur.",
+      h1: "Chercher dans vos fichiers Publisher",
+      lede: "Vous cherchez le prospectus d’il y a quelques années ? Choisissez le dossier où sont vos fichiers .pub, tapez un mot dont vous vous souvenez, et Pubwork vous montre les fichiers qui le contiennent.",
       cta: 'Choisir un dossier de fichiers .pub', ctaHint: 'Les sous-dossiers sont lus aussi. Rien n’est envoyé.',
       steps: [
         ['Choisissez le dossier', 'Choisissez le dossier de vos bulletins, prospectus et menus. Pubwork lit chaque fichier une fois, sur votre ordinateur.'],
@@ -14,9 +14,9 @@ export default {
         ['Ouvrez, imprimez ou convertissez', 'Cliquez sur un fichier pour l’ouvrir à cette page, ou cochez-en plusieurs et convertissez-les tous en PDF ou Word.'],
       ],
       why: [
-        ['Tous d’un coup d’œil', 'Chaque fichier en image de sa première page, avec sa date et son nombre de pages, au lieu d’une liste de noms comme « bulletin final 2 ».'],
-        ['Trouvez les mots à l’intérieur', 'Windows ne sait pas chercher dans les fichiers .pub sans Publisher. Pubwork le fait, dans chaque page de chaque fichier.'],
-        ['Reste sur votre ordinateur', 'Vos fichiers sont lus dans le navigateur et jamais envoyés. Ce que Pubwork garde pour les chercher reste dans ce navigateur et s’efface en un clic.'],
+        ["Des images, pas des noms de fichiers", "Vous voyez la première page de chaque fichier, plus besoin de deviner lequel était « bulletin final 2 »."],
+        ["Il lit ce qu’il y a dedans", "Pubwork cherche dans les mots de chaque page, pas seulement dans le nom du fichier."],
+        ["Vos fichiers restent chez vous", "Rien n’est envoyé. Ce que Pubwork garde pour la recherche reste dans ce navigateur et s’efface en un clic."],
       ],
       faq: [
         ['Combien de fichiers peut-il fouiller ?', 'Des milliers. La première lecture prend une ou deux secondes par fichier ; ensuite la recherche est immédiate et la bibliothèque est toujours là à la prochaine ouverture de Pubwork.'],

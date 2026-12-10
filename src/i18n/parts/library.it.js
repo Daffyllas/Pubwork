@@ -1,7 +1,7 @@
 // la biblioteca dei file .pub di una cartella (src/library/library.js)
 export default {
   'lib.open': 'Cerca in una cartella di file .pub',
-  'lib.openHint': 'Anni di notiziari e volantini? Guardali tutti e trova qualsiasi parola al loro interno.',
+  'lib.openHint': "Una cartella piena di vecchi file .pub? Cerca nel testo di tutti insieme.",
   'lib.title': 'Biblioteca',
   'lib.search': 'Cerca le parole nei tuoi file',
   'lib.year': 'Anno',
@@ -36,8 +36,8 @@ export default {
   'lib.selMany': '{n} file selezionati',
   'lib.convert': 'Converti…',
   'lib.selClear': 'Annulla la selezione',
-  'lib.emptyTitle': 'Trova qualsiasi cosa in anni di file di Publisher',
-  'lib.emptyText': 'Scegli la cartella dove sono i tuoi file .pub. Pubwork li legge tutti una volta, poi mostra ogni file come immagine e trova qualsiasi parola in uno qualsiasi di essi, in un attimo.',
+  'lib.emptyTitle': "Cerca nei tuoi file .pub",
+  'lib.emptyText': "Scegli la cartella dove tieni i tuoi file di Publisher. Pubwork li legge una volta. Poi scrivi una parola – un nome, una data, una via – e vedi in quali file compare.",
   'lib.choose': 'Scegli una cartella',
   'lib.emptyDrop': 'Oppure trascina qui una cartella. Vengono lette anche le cartelle al suo interno.',
   'lib.private': 'I tuoi file vengono letti su questo computer e non vengono mai caricati. Quello che Pubwork conserva per cercarli resta in questo browser.',

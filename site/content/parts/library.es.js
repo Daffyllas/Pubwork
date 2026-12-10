@@ -3,10 +3,10 @@ export default {
   nav: { library: 'Buscar en una carpeta de archivos .pub' },
   pages: {
     library: {
-      title: 'Busca dentro de todos tus archivos de Publisher – encuentra cualquier palabra en una carpeta de .pub | Pubwork',
-      desc: 'Elige la carpeta con tus antiguos archivos de Publisher (.pub) y míralos todos como imágenes. Encuentra cualquier palabra en cualquiera de ellos al momento y abre o convierte los que necesites. Gratis, sin subir nada.',
-      h1: 'Encuentra lo que sea en años de archivos de Publisher',
-      lede: 'Elige la carpeta donde están tus archivos .pub. Pubwork muestra cada archivo como una imagen y encuentra cualquier palabra en cualquiera de ellos: el folleto de hace tres veranos está a una búsqueda.',
+      title: "Busca el texto dentro de tus archivos de Publisher (.pub) – gratis | Pubwork",
+      desc: "Elige una carpeta de archivos de Publisher antiguos y busca las palabras que contienen: nombres, fechas, lo que sea. Mira cada archivo como una imagen pequeña, abre el que necesitas o convierte varios a PDF. Gratis, y tus archivos no salen de tu ordenador.",
+      h1: "Busca dentro de tus archivos de Publisher",
+      lede: "¿Buscas aquel folleto de hace unos años? Elige la carpeta donde guardas tus archivos .pub, escribe una palabra que recuerdes y Pubwork te muestra qué archivos la tienen.",
       cta: 'Elegir una carpeta de archivos .pub', ctaHint: 'También se leen las carpetas de dentro. No se sube nada.',
       steps: [
         ['Elige la carpeta', 'Elige la carpeta con tus boletines, folletos y menús. Pubwork lee cada archivo una vez, en tu ordenador.'],
@@ -14,9 +14,9 @@ export default {
         ['Abre, imprime o convierte', 'Haz clic en un archivo para abrirlo en esa página, o marca varios y conviértelos todos a PDF o Word.'],
       ],
       why: [
-        ['Todos de un vistazo', 'Cada archivo como una imagen de su primera página, con su fecha y número de páginas, en lugar de una lista de nombres como «boletín final 2».'],
-        ['Encuentra las palabras de dentro', 'Windows no puede buscar dentro de archivos .pub sin Publisher. Pubwork sí, en cada página de cada archivo.'],
-        ['Se queda en tu ordenador', 'Tus archivos se leen en el navegador y nunca se suben. Lo que Pubwork guarda para buscarlos se queda en este navegador y puedes borrarlo con un clic.'],
+        ["Imágenes, no nombres de archivo", "Ves la primera página de cada archivo, así no tienes que adivinar cuál era «boletín final 2»."],
+        ["Lee lo que hay dentro", "Pubwork busca en las palabras de cada página, no solo en el nombre del archivo."],
+        ["Tus archivos se quedan contigo", "No se sube nada. Lo que Pubwork guarda para la búsqueda se queda en este navegador y se borra con un clic."],
       ],
       faq: [
         ['¿Cuántos archivos puede buscar?', 'Miles. La primera vez tarda uno o dos segundos por archivo; después la búsqueda es inmediata y la biblioteca sigue ahí la próxima vez que abras Pubwork.'],

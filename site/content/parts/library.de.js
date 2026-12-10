@@ -3,10 +3,10 @@ export default {
   nav: { library: 'Einen Ordner mit .pub-Dateien durchsuchen' },
   pages: {
     library: {
-      title: 'Alle Publisher-Dateien durchsuchen – jedes Wort in einem Ordner voller .pub-Dateien finden | Pubwork',
-      desc: 'Wählen Sie den Ordner mit Ihren alten Publisher-Dateien (.pub) und sehen Sie alle als Bild. Finden Sie jedes Wort in jeder Datei sofort und öffnen oder wandeln Sie die passenden um. Kostenlos, nichts wird hochgeladen.',
-      h1: 'Alles finden in Jahren voller Publisher-Dateien',
-      lede: 'Wählen Sie den Ordner mit Ihren .pub-Dateien. Pubwork zeigt jede Datei als Bild und findet jedes Wort in jeder Datei – der Flyer von vor drei Sommern ist nur eine Suche entfernt.',
+      title: "Text in Ihren Publisher-Dateien (.pub) durchsuchen – kostenlos | Pubwork",
+      desc: "Wählen Sie einen Ordner mit alten Publisher-Dateien und durchsuchen Sie die Wörter darin: Namen, Daten, alles. Jede Datei als kleines Bild, die richtige öffnen oder mehrere in PDF umwandeln. Kostenlos, Ihre Dateien bleiben auf Ihrem Computer.",
+      h1: "In Ihren Publisher-Dateien suchen",
+      lede: "Sie suchen den Flyer von vor ein paar Jahren? Wählen Sie den Ordner mit Ihren .pub-Dateien, tippen Sie ein Wort, an das Sie sich erinnern, und Pubwork zeigt Ihnen, welche Dateien es enthalten.",
       cta: 'Ordner mit .pub-Dateien wählen', ctaHint: 'Unterordner werden mitgelesen. Nichts wird hochgeladen.',
       steps: [
         ['Ordner wählen', 'Wählen Sie den Ordner mit Ihren Rundbriefen, Flyern und Speisekarten. Pubwork liest jede Datei einmal, auf Ihrem Computer.'],
@@ -14,9 +14,9 @@ export default {
         ['Öffnen, drucken oder umwandeln', 'Klicken Sie auf eine Datei, um sie auf dieser Seite zu öffnen, oder haken Sie mehrere an und wandeln Sie alle in PDF oder Word um.'],
       ],
       why: [
-        ['Alle auf einen Blick', 'Jede Datei als Bild ihrer ersten Seite, mit Datum und Seitenzahl – statt einer Liste von Namen wie „Rundbrief final 2“.'],
-        ['Die Wörter darin finden', 'Windows kann ohne Publisher nicht in .pub-Dateien suchen. Pubwork kann es, auf jeder Seite jeder Datei.'],
-        ['Bleibt auf Ihrem Computer', 'Ihre Dateien werden im Browser gelesen und nie hochgeladen. Was Pubwork für die Suche speichert, bleibt in diesem Browser und lässt sich mit einem Klick löschen.'],
+        ["Bilder statt Dateinamen", "Sie sehen die erste Seite jeder Datei und müssen nicht raten, welche „Rundbrief final 2“ war."],
+        ["Es liest, was drinsteht", "Pubwork sucht in den Wörtern auf jeder Seite, nicht nur im Dateinamen."],
+        ["Ihre Dateien bleiben bei Ihnen", "Nichts wird hochgeladen. Was Pubwork für die Suche speichert, bleibt in diesem Browser und ist mit einem Klick gelöscht."],
       ],
       faq: [
         ['Wie viele Dateien kann es durchsuchen?', 'Tausende. Beim ersten Mal dauert das Lesen ein, zwei Sekunden pro Datei; danach ist die Suche sofort da, und die Bibliothek ist beim nächsten Öffnen von Pubwork noch vorhanden.'],

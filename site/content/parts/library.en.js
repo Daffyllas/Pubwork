@@ -4,10 +4,10 @@ export default {
   nav: { library: 'Search a folder of .pub files' },
   pages: {
     library: {
-      title: 'Search inside all your Publisher files – find any word in a folder of .pub files | Pubwork',
-      desc: 'Choose the folder with your old Publisher (.pub) files and see them all as pictures. Find any word in any of them in a moment, then open or convert the ones you need. Free, nothing uploaded.',
-      h1: 'Find anything in years of Publisher files',
-      lede: 'Choose the folder where your .pub files are. Pubwork shows every file as a picture and finds any word in any of them, so the flyer from three summers ago is one search away.',
+      title: "Search the text inside your Publisher (.pub) files – free | Pubwork",
+      desc: "Pick a folder of old Publisher files and search the words inside them: names, dates, anything. See each file as a small picture, open the one you need, or convert several to PDF. Free, and your files stay on your computer.",
+      h1: "Search inside your Publisher files",
+      lede: "Looking for that flyer from a few years back? Pick the folder where you keep your .pub files, type a word you remember from it, and Pubwork shows you which files have it.",
       cta: 'Choose a folder of .pub files', ctaHint: 'Folders inside it are read too. Nothing is uploaded.',
       steps: [
         ['Choose the folder', 'Pick the folder where your newsletters, flyers and menus are. Pubwork reads each file once, on your computer.'],
@@ -15,9 +15,9 @@ export default {
         ['Open, print or convert', 'Click a file to open it at that page, or tick several and convert them all to PDF or Word.'],
       ],
       why: [
-        ['See them all at once', 'Every file as a picture of its first page, with its date and number of pages, instead of a list of names like “newsletter final 2”.'],
-        ['Find the words inside', 'Windows can’t search inside .pub files without Publisher. Pubwork can, in every page of every file.'],
-        ['Stays on your computer', 'Your files are read in your browser and never uploaded. What Pubwork keeps to search them stays in this browser, and you can delete it with one click.'],
+        ["Pictures, not file names", "You see the first page of each file, so you don’t have to guess which one “newsletter final 2” was."],
+        ["It reads what’s inside", "Pubwork searches the words on every page, not just the file name."],
+        ["Your files stay with you", "Nothing is uploaded. What Pubwork keeps for the search stays in this browser, and one click removes it."],
       ],
       faq: [
         ['How many files can it search?', 'Thousands. Reading takes a second or two per file the first time; after that, searching is instant and the library is there the next time you open Pubwork.'],
