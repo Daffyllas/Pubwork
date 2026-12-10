@@ -15,8 +15,10 @@ function numDeep(v) {
   if (typeof v === 'boolean' || v == null) return v;
   return toNum(v);
 }
+const MAX_DEPTH = 400; // real documents are a few dozen levels deep at most (groups inside groups)
 function walk(o, depth = 0) {
-  if (depth > 60 || !o || typeof o !== 'object') return;
+  if (!o || typeof o !== 'object') return;
+  if (depth > MAX_DEPTH) throw Object.assign(new Error('nested too deep'), { code: 'notpubwork' }); // every level is checked, or none
   if (Array.isArray(o)) { o.forEach((v) => walk(v, depth + 1)); return; }
   for (const k of Object.keys(o)) {
     if (k === '__proto__' || k === 'constructor' || k === 'prototype') { delete o[k]; continue; }

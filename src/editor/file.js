@@ -1,7 +1,8 @@
 import { sanitizeDoc } from './sanitize.js';
 // Pubwork's own file (.pubwork): a small zip holding the document, so work can be opened and changed
 // later. Also keeps the latest work in this browser (IndexedDB), so nothing is lost if the tab closes.
-import { zipSync, unzipSync, strToU8, strFromU8 } from 'fflate';
+import { zipSync, strToU8, strFromU8 } from 'fflate';
+import { unzipLimited } from '../safezip.js';
 
 const FORMAT = 'pubwork';
 const VERSION = 1;
@@ -36,7 +37,8 @@ export function toPubwork(doc) {
 }
 export const isZip = (u8) => u8[0] === 0x50 && u8[1] === 0x4b && u8[2] === 0x03 && u8[3] === 0x04;
 export function fromPubwork(u8) {
-  const files = unzipSync(u8);
+  let files; // (refused if it would unpack to more than 1 GB: a "zip bomb")
+  try { files = unzipLimited(u8); } catch { throw Object.assign(new Error('not a Pubwork file'), { code: 'notpubwork' }); }
   const info = files['pubwork.json'] ? JSON.parse(strFromU8(files['pubwork.json'])) : null;
   if (!info || info.format !== FORMAT || !files['document.json']) throw Object.assign(new Error('not a Pubwork file'), { code: 'notpubwork' });
   if (info.version > VERSION) throw Object.assign(new Error('made by a newer Pubwork'), { code: 'newer' });

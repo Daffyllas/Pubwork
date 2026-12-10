@@ -84,8 +84,8 @@ function decodeText(bytes) {
 }
 // paragraphs of a Word file: [{ text, heading }]
 async function docxParas(bytes) {
-  const { unzipSync, strFromU8 } = await import('fflate');
-  const z = unzipSync(bytes, { filter: (f) => f.name === 'word/document.xml' });
+  const [{ strFromU8 }, { unzipLimited }] = await Promise.all([import('fflate'), import('../safezip.js')]);
+  const z = unzipLimited(bytes, { filter: (f) => f.name === 'word/document.xml' });
   if (!z['word/document.xml']) throw new Error('not a Word file');
   const x = new DOMParser().parseFromString(strFromU8(z['word/document.xml']), 'application/xml');
   const out = [];

@@ -1,6 +1,7 @@
 // Lists for mail merge: Excel (.xlsx), LibreOffice (.ods), CSV and text pasted from any spreadsheet.
 // Everything is read here in the browser. The first row holds the column names.
-import { unzipSync, strFromU8 } from 'fflate';
+import { strFromU8 } from 'fflate';
+import { unzipLimited } from '../safezip.js';
 
 const xml = (text) => new DOMParser().parseFromString(text, 'application/xml');
 const colName = (i) => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
@@ -59,7 +60,7 @@ function excelDate(serial, withTime) {
   return new Intl.DateTimeFormat(undefined, opts).format(d);
 }
 function parseXlsx(bytes) {
-  const z = unzipSync(bytes);
+  const z = unzipLimited(bytes);
   const get = (p) => (z[p] ? strFromU8(z[p]) : null);
   const wb = xml(get('xl/workbook.xml'));
   const firstSheet = wb.getElementsByTagName('sheet')[0];
@@ -111,7 +112,7 @@ function parseXlsx(bytes) {
 
 // ------------------------------------------------------------------ LibreOffice / OpenDocument
 function parseOds(bytes) {
-  const z = unzipSync(bytes);
+  const z = unzipLimited(bytes);
   const doc = xml(strFromU8(z['content.xml']));
   const T = 'urn:oasis:names:tc:opendocument:xmlns:table:1.0', O = 'urn:oasis:names:tc:opendocument:xmlns:office:1.0';
   const sheet = doc.getElementsByTagNameNS(T, 'table')[0]; if (!sheet) return table([]);
@@ -138,7 +139,7 @@ export async function readList(file) {
   const name = file.name || 'list';
   let out;
   if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
-    const z = unzipSync(bytes, { filter: (f) => f.name === 'mimetype' || f.name === 'xl/workbook.xml' });
+    const z = unzipLimited(bytes, { filter: (f) => f.name === 'mimetype' || f.name === 'xl/workbook.xml' });
     if (z['xl/workbook.xml']) out = parseXlsx(bytes);
     else if (z.mimetype && strFromU8(z.mimetype).includes('spreadsheet')) out = parseOds(bytes);
     else throw Object.assign(new Error('not a spreadsheet'), { code: 'list' });

@@ -309,13 +309,16 @@ class App {
   readInWorker(buf, name, onStatus = (key) => this.busy(true, t(key))) {
     return new Promise((resolve, reject) => {
       const w = new Worker(new URL('./readworker.js', import.meta.url), { type: 'module' });
+      // a damaged file can keep the reader busy forever: after far longer than any real file takes, it is stopped
+      // (45 s, plus 10 s for each MB; a 5 MB file normally takes a few seconds)
+      const limit = setTimeout(() => { w.terminate(); reject(Object.assign(new Error('took too long'), { code: 'damaged' })); }, 45000 + 10000 * (buf.byteLength / 1048576));
       w.onmessage = (ev) => {
         const m = ev.data;
         if (m.status) { onStatus(m.status); return; }
-        w.terminate();
+        clearTimeout(limit); w.terminate();
         if (m.error) reject(Object.assign(new Error(m.error), { code: m.error, detail: m.detail })); else resolve(m.doc);
       };
-      w.onerror = (ev) => { w.terminate(); reject(Object.assign(new Error(ev.message || 'worker failed'), { code: 'crash' })); };
+      w.onerror = (ev) => { clearTimeout(limit); w.terminate(); reject(Object.assign(new Error(ev.message || 'worker failed'), { code: 'crash' })); };
       w.postMessage({ buf, name });
     });
   }
