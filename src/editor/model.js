@@ -193,9 +193,11 @@ export class History {
   // call before changing the document
   // a snapshot: the pages, plus the colour scheme, font pair and text styles they were made with
   // (a snapshot without `styles`, e.g. one made for typing, leaves the styles as they are)
-  snap(doc, label) { return { pages: clone(doc.pages), scheme: doc.scheme, fontPair: doc.fontPair, styles: doc.styles ? clone(doc.styles) : null, label }; }
+  snap(doc, label) { return { pages: clone(doc.pages), masters: doc.masters ? clone(doc.masters) : null, guides: doc.guides ? clone(doc.guides) : null, scheme: doc.scheme, fontPair: doc.fontPair, styles: doc.styles ? clone(doc.styles) : null, label }; }
   put(doc, s) {
     doc.pages = s.pages; doc.scheme = s.scheme; doc.fontPair = s.fontPair;
+    if (s.masters) doc.masters = s.masters; // (a page-size change rescales them too)
+    if (s.guides) doc.guides = s.guides;
     if ('styles' in s) { if (s.styles) doc.styles = s.styles; else delete doc.styles; }
   }
   save(doc, label = '') {

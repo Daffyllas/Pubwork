@@ -425,7 +425,7 @@ export class Editor {
     if (ed.cell) ed.cell.paras = readParas(ed.container, ed.cell.paras);
     else if (item.chain) {
       // the story runs through several boxes: read them all, in order, and give every box the new story
-      const boxes = [...document.querySelectorAll(`#pages .text[data-chain="${item.chain}"]`)].sort((a, b) => a.dataset.chainIndex - b.dataset.chainIndex);
+      const boxes = [...document.querySelectorAll(`#pages .text[data-chain="${CSS.escape(String(item.chain))}"]`)].sort((a, b) => a.dataset.chainIndex - b.dataset.chainIndex);
       const story = [];
       for (const b of boxes) {
         const flow = b.querySelector('.flow'), ps = readParas(flow, item.paras);

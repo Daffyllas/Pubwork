@@ -111,7 +111,8 @@ function footer(l, kind, here) {
   const link = (k) => `<li><a href="${rel(here, dirOf(l, k))}"${k === kind ? ' aria-current="page"' : ''}>${esc(c.nav[k])}</a></li>`;
   const groups = Object.entries(GROUPS).map(([g, ks]) => `<section><h2>${esc(c.navGroups[g])}</h2><ul class="links">${ks.map(link).join('')}</ul></section>`).join('\n');
   const langs = LANGS.map((x) => `<li><a href="${rel(here, dirOf(x, kind))}" hreflang="${x}" lang="${x}"${x === l ? ' aria-current="page"' : ''}>${esc(words[x]['lang.name'])}</a></li>`).join('');
-  const legal = ['support', 'privacy', 'terms'].map(link).join('');
+  const LICENCES = { en: 'Licences', de: 'Lizenzen', es: 'Licencias', fr: 'Licences', it: 'Licenze', pt: 'Licenças' };
+  const legal = ['support', 'privacy', 'terms'].map(link).join('') + `<li><a href="${rel(here, 'licenses')}">${LICENCES[l] || LICENCES.en}</a></li>`;
   return `${groups}
 <section><h2>${esc(c.langTitle)}</h2><ul class="links">${langs}</ul></section>
 <footer class="sitefoot"><ul class="links">${legal}${cfg.source ? `<li><a href="${esc(cfg.source)}" rel="noopener">${esc(c.sourceLabel)}</a></li>` : ''}${cfg.maker?.url ? `<li><a href="${esc(cfg.maker.url)}" rel="noopener" target="_blank">${esc(c.madeBy)} ${esc(cfg.maker.name)} ↗</a></li>` : ''}${cfg.kofi ? `<li class="kofi-foot"><a href="https://ko-fi.com/${esc(cfg.kofi)}" rel="noopener" target="_blank">${esc(words[l]['support.coffee'])}</a></li>` : ''}</ul>${cfg.osaBadge ? `<p class="osa-badge"><a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives"></a></p>` : ''}${cfg.email ? `<p class="contact-foot">${esc(c.contactLabel)} <a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></p>` : ''}<p>${esc(c.footer)}</p></footer>`;

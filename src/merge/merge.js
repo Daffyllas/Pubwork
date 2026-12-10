@@ -30,7 +30,7 @@ export function fieldsIn(doc) {
   for (const { it } of photoFrames(doc.pages)) out.add(it.mergePhoto);
   return [...out];
 }
-export const fillText = (text, row) => String(text ?? '').replace(FIELD, (m, name) => (row && name in row ? row[name] : m));
+export const fillText = (text, row) => String(text ?? '').replace(FIELD, (m, name) => (row && Object.hasOwn(row, name) ? row[name] : m));
 
 // ------------------------------------------------------------------ photos
 // The photo files live here in memory only, never in the saved document. Cut-to-fit copies are kept

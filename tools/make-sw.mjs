@@ -31,10 +31,10 @@ const sw = `// Pubwork service worker (made by tools/make-sw.mjs): offline use a
 const CACHE = 'pubwork-${version}';
 const CORE = ${JSON.stringify(list)};
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new URL(u, self.registration.scope).href))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(new URL(u, self.registration.scope).href, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('pubwork-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => { const old = keys.filter((k) => k.startsWith('pubwork-') && k !== CACHE); old.pop(); /* the newest previous copy stays, for tabs opened before this update */ return Promise.all(old.map((k) => caches.delete(k))); }).then(() => self.clients.claim()));
 });
 const put = (req, res) => { if (res && res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; };
 self.addEventListener('fetch', (e) => {

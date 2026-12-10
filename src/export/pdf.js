@@ -10,6 +10,9 @@ import {
 } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 // the site's top folder: pages in other languages live one folder down (/de/), the fonts stay at the top
+// a link for a PDF link action: 7-bit ASCII (anything else percent-encoded) with ( ) and \ escaped, because the PDF
+// writer puts the text between ( and ) as it is: an unescaped ) would end the link and let the rest become PDF code
+export const pdfUri = (href) => String(href).replace(/[^\x21-\x7e]/gu, (c) => encodeURIComponent(c)).replace(/[\\()]/g, '\\$&');
 const siteRoot = () => new URL(document.querySelector('meta[name="pw-root"]')?.content || './', document.baseURI);
 import { stagePages, safeName } from './stage.js';
 import { pageCanvas } from './images.js';
@@ -312,7 +315,7 @@ class PageWriter {
         if (r.width < 0.5 || r.height < 0.5) continue;
         const pts = [[r.left, r.top], [r.right, r.top], [r.right, r.bottom], [r.left, r.bottom]].map(([px, py]) => turn(this.X(px), this.Y(py)));
         const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
-        const annot = this.pdf.context.obj({ Type: 'Annot', Subtype: 'Link', Rect: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], Border: [0, 0, 0], A: { Type: 'Action', S: 'URI', URI: PDFString.of(href) } });
+        const annot = this.pdf.context.obj({ Type: 'Annot', Subtype: 'Link', Rect: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], Border: [0, 0, 0], A: { Type: 'Action', S: 'URI', URI: PDFString.of(pdfUri(href)) } });
         this.page.node.addAnnot(this.pdf.context.register(annot));
       }
     }

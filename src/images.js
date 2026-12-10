@@ -57,6 +57,7 @@ async function convert(item) {
     let type = sniff(u8, item.mime);
     if (type === 'image/bmp' && !(u8[0] === 0x42 && u8[1] === 0x4d)) u8 = dibToBmp(u8);
     if (type === 'image/png' || type === 'image/jpeg' || type === 'image/gif' || type === 'image/bmp' || type === 'image/svg+xml') res = { url: `data:${type};base64,${type === 'image/bmp' ? bytesToB64(u8) : item.data}`, type };
+    else if ((type === 'image/wmf' || type === 'image/emf') && u8.length > 20 * 1024 * 1024) res = { error: 'This picture is too big to show', note: ['note.picBroken'], type };
     else if (type === 'image/wmf' || type === 'image/emf') {
       const svg = await metafileToSvg(u8, type, item.w, item.h);
       res = { url: 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(new XMLSerializer().serializeToString(svg)))), type, converted: true };

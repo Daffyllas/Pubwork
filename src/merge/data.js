@@ -6,11 +6,12 @@ import { unzipLimited } from '../safezip.js';
 const xml = (text) => new DOMParser().parseFromString(text, 'application/xml');
 const colName = (i) => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
 
+const MAX_ROWS = 200000, MAX_COLS = 1000; // far beyond any real address list
 // rows of text -> { columns, rows: [{column: value}] } with empty rows and columns dropped
 function table(grid) {
   grid = grid.map((r) => r.map((v) => String(v ?? '').trim())).filter((r) => r.some((v) => v));
   if (!grid.length) return { columns: [], rows: [] };
-  const width = Math.max(...grid.map((r) => r.length));
+  const width = grid.reduce((m, r) => Math.max(m, r.length), 0); // (no ...spread: a long list would overflow it)
   const used = Array.from({ length: width }, (_, c) => grid.some((r) => r[c]));
   const head = grid[0], seen = new Map();
   const columns = [];
@@ -90,9 +91,11 @@ function parseXlsx(bytes) {
   const grid = [];
   for (const r of sheet.getElementsByTagName('row')) {
     const ri = (+r.getAttribute('r') || grid.length + 1) - 1, row = [];
+    if (!(ri >= 0 && ri < MAX_ROWS)) continue; // a row number far past any real list (a damaged or doctored file)
     for (const c of r.getElementsByTagName('c')) {
       const ref = c.getAttribute('r') || '', letters = ref.replace(/\d+/g, '');
       let ci = 0; for (const ch of letters) ci = ci * 26 + (ch.charCodeAt(0) - 64); ci = Math.max(0, ci - 1);
+      if (ci >= MAX_COLS) continue;
       const t = c.getAttribute('t'), v = c.getElementsByTagName('v')[0]?.textContent ?? '';
       let val;
       if (t === 's') val = shared[+v] ?? '';

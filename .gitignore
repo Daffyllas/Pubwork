@@ -14,6 +14,7 @@ dist/
 /public/robots.txt
 /public/pdffonts/
 /public/docfonts/
+/public/licenses/
 
 # sources fetched by tools/reader/fetch.sh, and build output
 tools/reader/dl/

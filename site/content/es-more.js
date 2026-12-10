@@ -471,6 +471,7 @@ export default {
       ['p', 'En resumen: sus archivos nunca salen de su ordenador, Pubwork no usa cookies propias y no sabemos quién es usted.'],
       ['h', 'Sus archivos'],
       ['p', 'Cuando abre un archivo .pub, una lista, una imagen o un archivo de Pubwork, Pubwork lo lee dentro de su navegador. El archivo y todo lo que se crea a partir de él (PDF, imágenes, archivos de Word) se quedan en su dispositivo. Nunca se envían a nosotros ni a nadie.'],
+      ['p', "Si usa «Buscar en una carpeta de archivos .pub», Pubwork también guarda en su navegador el texto de esos archivos y una imagen pequeña de la primera página de cada uno, para poder buscar en ellos. Nunca salen de su dispositivo, y «Olvidar esta biblioteca» los borra."],
       ['h', 'Qué se guarda en su navegador'],
       ['p', 'Para serle útil, Pubwork guarda algunas cosas en el almacenamiento de su propio navegador: sus documentos recientes (para que pueda seguir donde lo dejó), «Mis datos», sus propias plantillas, las fechas que añadió a los calendarios y su idioma. Se quedan en su dispositivo, y puede borrarlas eliminando los datos de este sitio web en su navegador.'],
       ['h', 'Qué recibe el sitio web'],
