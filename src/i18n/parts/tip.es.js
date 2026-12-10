@@ -7,4 +7,5 @@ export default {
   "tip.milestone": "Ya llevas {n} archivos con Pubwork 🎉",
   "tip.back": "Qué bien verte de nuevo 👋",
   "tip.backText": "Qué bien verte de nuevo. Pubwork sigue siendo gratis, sin anuncios ni cuenta, y sigo siendo solo yo. Un café de 1 € de vez en cuando lo mantiene en marcha.",
+  "tip.thanks": "¡Muchísimas gracias! ❤️",
 };

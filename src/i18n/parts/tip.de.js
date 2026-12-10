@@ -7,4 +7,5 @@ export default {
   "tip.milestone": "Schon {n} Dateien mit Pubwork 🎉",
   "tip.back": "Schön, Sie wiederzusehen 👋",
   "tip.backText": "Schön, Sie wiederzusehen. Pubwork ist immer noch kostenlos, ohne Werbung und ohne Konto, und immer noch nur ich. Ab und zu ein Kaffee für 1 € hält es am Laufen.",
+  "tip.thanks": "Vielen herzlichen Dank! ❤️",
 };

@@ -1,7 +1,7 @@
 // Asking for a coffee on Ko-fi, kindly, at the moment Pubwork has just helped:
 // 1. askBeforeDownload: when a file is ready, the "Your PDF is ready" window: Download first, then a short personal
-//    note from the maker with a coffee button. Download, the coffee button and "Already supported" give the file;
-//    ✕, Esc and a click outside just close the window without saving.
+//    note from the maker with a coffee button. Download and "Already supported" give the file; the coffee button only
+//    opens Ko-fi (the window stays, with Download); ✕, Esc and a click outside just close the window without saving.
 // 2. the "Welcome back" card on the start page: only for people who have already made 3 or more files with Pubwork,
 //    at most once a week, and never while someone is working on a document.
 // Neither shows when the site has no Ko-fi page, inside a claude.ai artifact, or for automated test runs; and for
@@ -16,8 +16,8 @@ const OFF = !KOFI || !!window.claude?.use || navigator.webdriver && !/[?&]tips\b
 const DAY = 864e5;
 const SUPPORTED_FOR = 90 * DAY; // "Already supported Pubwork?"
 const CLICKED_FOR = 30 * DAY; // clicked the coffee button
-const CARD_EVERY = 7 * DAY; // the start-page card
-const CARD_FROM = 3; // files made before the start-page card is shown
+const LATER_FOR = 1 * DAY; // "Maybe later" on the start-page card
+const BACK_FROM = 3; // files made before the card says "Welcome back"
 const MILESTONES = new Set([5, 10, 25, 50, 100, 250, 500, 1000]);
 
 const get = (k) => { try { return Number(localStorage.getItem(k)) || 0; } catch { return 0; } };
@@ -57,7 +57,6 @@ export function askBeforeDownload({ format, give }) {
     let done = false;
     const finish = async (how) => {
       if (done) return; done = true;
-      if (how === 'coffee') openKofi('save');
       if (how === 'already') { set('pw-tip-already', Date.now()); track('tip-already'); }
       // ✕, Esc and a click outside only close the window: nothing is saved (and the file isn't counted)
       const result = how === 'close' ? (set('pw-made', n - 1), track('tip-closed'), 'closed') : give(); // give() first, while the click still counts
@@ -73,7 +72,11 @@ export function askBeforeDownload({ format, give }) {
       }
     };
     box.querySelector('.tipgo').onclick = () => finish('download');
-    box.querySelector('.tipcoffee').onclick = () => finish('coffee');
+    box.querySelector('.tipcoffee').onclick = (e) => { // only Ko-fi: the file isn't saved, the window stays for Download
+      openKofi('save');
+      const b = e.currentTarget; b.classList.add('tipthanks'); b.querySelector('span').textContent = t('tip.thanks');
+      box.querySelector('.tipgo').focus({ preventScroll: true });
+    };
     box.querySelector('.tipx').onclick = () => finish('close');
     box.querySelector('.tiplink').onclick = () => finish('already');
     box.addEventListener('click', (e) => { if (e.target === box) finish('close'); });
@@ -83,31 +86,36 @@ export function askBeforeDownload({ format, give }) {
   });
 }
 
-// the "Welcome back" card on the start page, for people who have already made a few files with Pubwork
+// the card on the start page: the maker's note for everyone, "Welcome back" for people who have made a few files.
+// "Maybe later" hides it for a day.
 export function setupFloating({ busyWithDocument }) {
-  if (OFF || quiet()) return;
-  const n = get('pw-made');
-  if (n < CARD_FROM || Date.now() - get('pw-tip-card') < CARD_EVERY) return;
+  if (OFF || quiet() || Date.now() - get('pw-tip-later') < LATER_FOR) return;
+  const n = get('pw-made'), back = n >= BACK_FROM;
+  const words = () => back
+    ? { title: t('tip.back'), made: t('tip.made', { n }), text: t('tip.backText') }
+    : { title: MAKER ? t('tip.hi', { name: MAKER }) : t('tip.cardTitle'), made: '', text: `${t('tip.story')} ${t('tip.ask')}` };
+  const w = words();
   const card = el(`<div class="tipcard" id="tipCard" hidden role="dialog" aria-labelledby="tipCardTitle">
-      <div class="tiphead"><img src="/maker.png" alt="" width="64" height="64"><h2 id="tipCardTitle">${esc(t('tip.back'))}</h2></div>
-      <p class="tipmade">${esc(t('tip.made', { n }))}</p>
-      <p class="tipstory">${esc(t('tip.backText'))}</p>
+      <div class="tiphead"><img src="/maker.png" alt="" width="64" height="64"><h2 id="tipCardTitle">${esc(w.title)}</h2></div>
+      <p class="tipmade"${w.made ? '' : ' hidden'}>${esc(w.made)}</p>
+      <p class="tipstory">${esc(w.text)}</p>
       <a class="btn tipcoffee" href="${URL_KOFI}" target="_blank" rel="noopener">${CUP}<span>${esc(t('tip.coffee'))}</span></a>
       <button class="btn tiplater" type="button">${esc(t('tip.later'))}</button>
     </div>`);
   const close = () => { card.remove(); watch.disconnect(); };
-  card.querySelector('.tiplater').onclick = close;
+  card.querySelector('.tiplater').onclick = () => { set('pw-tip-later', Date.now()); close(); };
   card.querySelector('a').onclick = () => { set('pw-tip-clicked', Date.now()); track('tip-coffee', { where: 'card' }); close(); };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && card.isConnected && !card.hidden && !document.querySelector('.tipwrap')) close(); });
   // a document was opened: the card has done its job on the start page
   const watch = new MutationObserver(() => { if (busyWithDocument() && card.isConnected) close(); });
   watch.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   document.body.appendChild(card);
-  setTimeout(() => { if (card.isConnected && !busyWithDocument()) { card.hidden = false; set('pw-tip-card', Date.now()); track('tip-shown', { where: 'open' }); } }, 1200);
+  setTimeout(() => { if (card.isConnected && !busyWithDocument()) { card.hidden = false; track('tip-shown', { where: back ? 'open-back' : 'open' }); } }, 1200);
   return { refresh: () => { // after the language changes
-    card.querySelector('h2').textContent = t('tip.back');
-    card.querySelector('.tipmade').textContent = t('tip.made', { n });
-    card.querySelector('.tipstory').textContent = t('tip.backText');
+    const w = words();
+    card.querySelector('h2').textContent = w.title;
+    card.querySelector('.tipmade').textContent = w.made;
+    card.querySelector('.tipstory').textContent = w.text;
     card.querySelector('a span').textContent = t('tip.coffee');
     card.querySelector('.tiplater').textContent = t('tip.later');
   } };
