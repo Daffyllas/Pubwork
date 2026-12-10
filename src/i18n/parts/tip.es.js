@@ -1,10 +1,10 @@
 // the coffee ask (src/tip.js): the maker's note and the welcome-back card
 export default {
   "tip.hi": "Hola, soy {name} 👋",
-  "tip.story": "Hago Pubwork yo solo, en mi tiempo libre –sin empresa ni inversores– para que cualquiera pueda abrir sus archivos de Publisher gratis.",
-  "tip.made": "Has creado {n} archivos con Pubwork hasta ahora.",
-  "tip.ask": "Si hoy te ha ahorrado tiempo, un café me ayuda a pagar la web y a seguir mejorándola. De verdad me alegra el día.",
-  "tip.milestone": "¡Es tu archivo número {n} con Pubwork! 🎉",
-  "tip.back": "¡Hola de nuevo! 👋",
-  "tip.backText": "Hago Pubwork yo solo y lo mantengo gratis para todos. Si te sigue ayudando, un café me ayuda a seguir.",
+  "tip.story": "Pubwork es gratis, no tiene anuncios, no pide cuenta y nunca sube tus archivos. Soy solo yo quien lo mantiene así, en mi tiempo libre.",
+  "tip.made": "Llevas {n} archivos hechos con Pubwork.",
+  "tip.ask": "Si hoy te ha servido, un café de 3 € significaría mucho para mí. Cualquier cantidad ayuda.",
+  "tip.milestone": "Ya llevas {n} archivos con Pubwork 🎉",
+  "tip.back": "Qué bien verte de nuevo 👋",
+  "tip.backText": "Qué bien verte de nuevo. Pubwork sigue siendo gratis, sin anuncios ni cuenta, y sigo siendo solo yo. Un café de 3 € de vez en cuando lo mantiene en marcha.",
 };
